@@ -4,3 +4,9 @@
 # Python cache files
 __pycache__/
 *.pyc
+
+# Whisper models cache / checkpoint downloads if local
+*.pt
+
+# Generated output transcript
+transcript.txt

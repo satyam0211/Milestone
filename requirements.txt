@@ -1,2 +1,1 @@
-# Dependencies for Milestone-01
-# (No external packages installed yet - will be added in future stages)
+openai-whisper

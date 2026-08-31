@@ -18,10 +18,19 @@ This project is being developed to process meeting recordings and generate text 
 
 The project uses Python.
 
-A separate Python virtual environment is used for the project so that its Python packages remain isolated from other projects.
+A separate Python virtual environment (`.venv`) is used for the project so that its Python packages remain isolated from other projects.
 
-## Development Status
+## Current Progress
 
-The project environment has been prepared.
+Whisper has been installed and tested locally.
 
-The transcription functionality has not been implemented yet.
+The project can currently take a local test audio recording and generate a text transcription.
+
+## Current Limitations
+
+The following features have not been implemented yet:
+
+- file upload validation
+- transcript validation
+- Streamlit interface
+- formal transcription accuracy testing
