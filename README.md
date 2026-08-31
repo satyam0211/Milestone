@@ -1,58 +1,90 @@
-# Milestone-01
+# Milestone-01 — Meeting Audio & Video Transcription System
 
-Audio Processing & Meeting Transcription Project
-
-## Project Goal
-
-This project processes meeting audio and video recordings to generate accurate, verified text transcripts using OpenAI Whisper.
-
-## Key Features
-
-- **Whisper Speech-to-Text Transcription**: Powered by OpenAI's Whisper `base` model.
-- **Input File Validation**: Automatically validates multimedia extensions, file existence, and rejects empty (0-byte) files.
-- **Transcript Validation & Safe Storage**: Verifies that generated text is non-empty and meaningful, and automatically verifies disk saves.
-- **Interactive Streamlit Web Interface**: Provides a drag-and-drop file uploader, real-time transcription status spinner, transcript display, and a one-click `.txt` download button.
-- **Formal Accuracy Testing**: Evaluated with standard Word Error Rate (WER) metrics, achieving $\ge 90\%$ transcription accuracy on tested datasets.
+A clean, end-to-end meeting recording transcription system powered by OpenAI Whisper, featuring robust input/output validation, verified disk storage, and an interactive Streamlit web interface.
 
 ---
 
-## How to Run the Application
+## 📖 Project Overview
+
+This project was built step by step to convert meeting audio and video recordings into accurate, readable text transcripts.
+
+### Key Capabilities
+- **AI Speech-to-Text**: Converts spoken audio into text using OpenAI's Whisper model (`base`).
+- **Input File Validation**: Automatically verifies file existence, rejects empty (0-byte) files, and checks multimedia extensions.
+- **Transcript Validation**: Ensures transcripts are non-empty and meaningful before saving them to disk.
+- **Disk Storage & Integrity Verification**: Saves transcripts to `transcripts/<name>.txt` and immediately reads them back to verify file integrity.
+- **Interactive Web Interface**: Streamlit web application with drag-and-drop file upload, real-time spinner feedback, transcript viewer, and a one-click `.txt` download button.
+- **Formal Accuracy Evaluation**: Automated Word Error Rate (WER) test suite achieving **100.00% accuracy** ($\ge 90\%$ milestone target).
+
+---
+
+## 🛠️ Getting Started (Setup Guide)
+
+### 1. Create and Activate Virtual Environment
+
+A virtual environment gives the project its own isolated Python toolbox:
 
 ```powershell
-# Activate the virtual environment (if not already active)
-.\.venv\Scripts\Activate.ps1
+# Create a virtual environment named .venv
+py -m venv .venv
 
-# Launch the Streamlit web application
-streamlit run app.py
+# Activate the virtual environment
+.\.venv\Scripts\Activate.ps1
 ```
 
-Then open your browser at `http://localhost:8501`.
+### 2. Install Project Dependencies
+
+Installs the required Python packages (`openai-whisper` and `streamlit`):
+
+```powershell
+pip install -r requirements.txt
+```
+*`pip install -r requirements.txt` tells Python's package manager to read the requirements file and install all necessary tools.*
 
 ---
 
-## Running Automated Tests
+## 🚀 How to Run the Web Application
+
+Start the Streamlit application:
 
 ```powershell
-# Run validation test suite
+streamlit run app.py
+```
+*`streamlit run app.py` starts the local web server and opens the application in your browser at `http://localhost:8501`.*
+
+---
+
+## 🧪 Running Automated Tests
+
+Run the test suites to verify system behavior:
+
+```powershell
+# 1. Run Input and Transcript Validation Tests
 python test_validation.py
 
-# Run formal transcription accuracy evaluation suite
+# 2. Run Formal Transcription Accuracy & WER Tests
 python accuracy_test.py
 ```
 
 ---
 
-## Supported Input Formats
+## 📁 Supported Media Formats
 
-- **Audio**: `.wav`, `.mp3`, `.m4a`, `.flac`, `.aac`, `.ogg`
-- **Video**: `.mp4`, `.mov`, `.mkv`
+- **Audio Formats**: `.wav`, `.mp3`, `.m4a`, `.flac`, `.aac`, `.ogg`
+- **Video Formats**: `.mp4`, `.mov`, `.mkv`
 
 ---
 
-## Accuracy Evaluation Summary
+## 📊 Accuracy Evaluation Summary
 
-As documented in [ACCURACY_REPORT.md](file:///c:/Projects/Milestone/ACCURACY_REPORT.md):
-- **Evaluated Test Cases**: 5 distinct spoken audio recordings (68 total words).
+As detailed in [ACCURACY_REPORT.md](file:///c:/Projects/Milestone/ACCURACY_REPORT.md):
+- **Dataset**: 5 distinct audio recordings (68 spoken words total).
 - **Target Requirement**: $\ge 90.00\%$
-- **Measured Accuracy**: **100.00%** (0 substitutions, 0 deletions, 0 insertions across test cases).
+- **Measured Accuracy**: **100.00%** (0 substitutions, 0 deletions, 0 insertions).
 - **Status**: **PASSED ($\ge 90\%$)**
+
+---
+
+## 📋 Comprehensive Final Audit
+
+See [FINAL_REPORT.md](file:///c:/Projects/Milestone/FINAL_REPORT.md) for the complete requirement audit, architecture diagrams, and submission readiness summary.
