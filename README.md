@@ -4,7 +4,7 @@ Audio Processing & Transcription Project
 
 ## Project Goal
 
-This project is being developed to process meeting recordings and generate text transcripts.
+This project is being developed to process meeting recordings and generate verified text transcripts.
 
 ## Planned Features
 
@@ -14,23 +14,39 @@ This project is being developed to process meeting recordings and generate text 
 - Streamlit interface
 - Transcription accuracy testing
 
-## Current Setup
+## How to Run the Application
 
-The project uses Python.
+To launch the Streamlit web application on your computer:
 
-A separate Python virtual environment (`.venv`) is used for the project so that its Python packages remain isolated from other projects.
+```powershell
+# Activate the virtual environment (if not already active)
+.\.venv\Scripts\Activate.ps1
+
+# Start the Streamlit web interface
+streamlit run app.py
+```
+
+Then open your browser at `http://localhost:8501`.
 
 ## Current Progress
 
 The project currently supports the following capabilities:
 
-- **Input File Validation**: Inspects input files before processing (checks existence, rejects empty files, and validates multimedia extensions).
-- **Whisper Speech-to-Text Transcription**: Uses the Whisper `base` model to transcribe speech from audio and video recordings.
-- **Transcript Output Validation**: Validates that generated transcripts are non-null, non-empty, and contain meaningful text (rejecting empty or whitespace-only results).
-- **Transcript Storage & Verification**:
-  - Automatically derives safe output file paths (e.g., `transcripts/meeting.txt`).
-  - Saves transcripts to plain text files.
-  - Reads back and verifies that the saved file exists, is non-empty, and matches the generated text.
+- **Streamlit Web Interface (`app.py`)**:
+  - File upload widget supporting audio and video files.
+  - Interactive "Transcribe" button.
+  - Real-time processing feedback / spinner during transcription.
+  - Transcript output display area with a one-click `.txt` download button.
+- **Input File Validation (`validator.py`)**:
+  - Verifies file existence and rejects empty (0-byte) files.
+  - Checks file extensions against supported multimedia formats.
+  - Rejects unsupported files with clear error messages.
+- **Whisper Speech-to-Text Transcription (`transcribe.py`)**:
+  - Uses OpenAI Whisper (`base` model) to transcribe audio and video files.
+- **Transcript Validation & Verification**:
+  - Validates that transcripts are non-null, non-empty, and contain meaningful text.
+  - Safely saves transcripts to disk (`transcripts/<filename>.txt`).
+  - Reads back saved transcript files to verify on-disk integrity.
 
 ### Supported Input Formats
 
@@ -39,5 +55,4 @@ The project currently supports the following capabilities:
 
 ## Not Implemented Yet
 
-- Streamlit web interface
-- Formal transcription accuracy testing and WER calculation
+- Formal transcription accuracy testing (measuring Word Error Rate and meeting the 90%+ accuracy milestone requirement).
