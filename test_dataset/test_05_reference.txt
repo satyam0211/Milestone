@@ -1,0 +1,1 @@
+﻿Our primary objective for this sprint is to optimize speech recognition accuracy and reduce latency.
