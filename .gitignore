@@ -8,5 +8,6 @@ __pycache__/
 # Whisper models cache / checkpoint downloads if local
 *.pt
 
-# Generated output transcript
+# Generated output transcripts
+transcripts/*.txt
 transcript.txt

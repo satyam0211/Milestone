@@ -22,22 +22,22 @@ A separate Python virtual environment (`.venv`) is used for the project so that 
 
 ## Current Progress
 
-- **Whisper Transcription**: Installed and operational using the `base` model.
-- **Input File Validation**: Created reusable validation logic to inspect files before processing:
-  - Verifies file existence
-  - Rejects empty files (0 bytes)
-  - Validates file extensions against supported multimedia formats
-  - Prevents Whisper from executing if an invalid or unsupported file is provided
+The project currently supports the following capabilities:
 
-### Supported Formats
+- **Input File Validation**: Inspects input files before processing (checks existence, rejects empty files, and validates multimedia extensions).
+- **Whisper Speech-to-Text Transcription**: Uses the Whisper `base` model to transcribe speech from audio and video recordings.
+- **Transcript Output Validation**: Validates that generated transcripts are non-null, non-empty, and contain meaningful text (rejecting empty or whitespace-only results).
+- **Transcript Storage & Verification**:
+  - Automatically derives safe output file paths (e.g., `transcripts/meeting.txt`).
+  - Saves transcripts to plain text files.
+  - Reads back and verifies that the saved file exists, is non-empty, and matches the generated text.
+
+### Supported Input Formats
 
 - **Audio**: `.wav`, `.mp3`, `.m4a`, `.flac`, `.aac`, `.ogg`
 - **Video**: `.mp4`, `.mov`, `.mkv`
 
-## Current Limitations
-
-The following features have not been implemented yet:
+## Not Implemented Yet
 
 - Streamlit web interface
-- Transcript validation and quality checks
-- Formal transcription accuracy testing
+- Formal transcription accuracy testing and WER calculation
