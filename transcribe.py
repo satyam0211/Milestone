@@ -1,40 +1,50 @@
 """
-Simple Whisper Transcription Script
------------------------------------
-This script loads an audio file, uses OpenAI's Whisper model
-to transcribe spoken audio to text, displays the transcript,
-and saves the output to a text file.
+Whisper Transcription Script with Input Validation
+--------------------------------------------------
+This script validates an input file first, and only invokes Whisper
+if the file passes all validation checks.
 """
 
 import os
 import whisper
+from validator import validate_file
 
-def main():
-    # Step 1: Define the audio file path
-    audio_path = os.path.join("sample_audio", "test_recording_1.wav")
-    output_transcript_path = "transcript.txt"
+def transcribe_file(file_path: str, model_name: str = "base") -> str | None:
+    """
+    Validates and transcribes an audio or video file using Whisper.
 
+    Args:
+        file_path: Path to the audio or video file.
+        model_name: Whisper model size to use (default: 'base').
+
+    Returns:
+        The transcript string if successful, or None if validation fails.
+    """
     print("=" * 60)
-    print("Starting Whisper Transcription")
-    print(f"Audio File : {audio_path}")
+    print("Starting Transcription Pipeline")
+    print(f"Target File : {file_path}")
     print("=" * 60)
 
-    # Verify that the audio file exists
-    if not os.path.exists(audio_path):
-        print(f"Error: Audio file '{audio_path}' not found!")
-        return
+    # Step 1: Validate the input file
+    print("\n[Stage 1: Validation] Checking input file...")
+    is_valid, message = validate_file(file_path)
+
+    if not is_valid:
+        print(f"[Validation Failed] {message}")
+        print("Whisper transcription was skipped because the file is invalid.")
+        return None
+
+    print(f"[Validation Passed] {message}")
 
     # Step 2: Load the Whisper model
-    # We use the 'base' model because it is lightweight, fast on CPU, and accurate for clear English speech.
-    print("\nLoading Whisper model ('base')...")
-    model = whisper.load_model("base")
+    print(f"\n[Stage 2: Model Loading] Loading Whisper model ('{model_name}')...")
+    model = whisper.load_model(model_name)
     print("Model loaded successfully.")
 
-    # Step 3: Transcribe the audio file
-    print("\nTranscribing audio... (this may take a few seconds)")
-    result = model.transcribe(audio_path, fp16=False)
+    # Step 3: Transcribe
+    print("\n[Stage 3: Transcription] Processing speech to text...")
+    result = model.transcribe(file_path, fp16=False)
 
-    # Step 4: Extract and display the transcript text
     transcript_text = result["text"].strip()
     print("\n" + "=" * 60)
     print("Transcription Result:")
@@ -42,10 +52,18 @@ def main():
     print(transcript_text)
     print("=" * 60)
 
-    # Step 5: Save the transcript to a text file
-    with open(output_transcript_path, "w", encoding="utf-8") as f:
-        f.write(transcript_text + "\n")
-    print(f"\nTranscript successfully saved to: {output_transcript_path}")
+    return transcript_text
+
+def main():
+    # Example test run
+    test_audio = os.path.join("sample_audio", "test_recording_1.wav")
+    transcript = transcribe_file(test_audio)
+
+    if transcript:
+        output_path = "transcript.txt"
+        with open(output_path, "w", encoding="utf-8") as f:
+            f.write(transcript + "\n")
+        print(f"\nTranscript saved to: {output_path}")
 
 if __name__ == "__main__":
     main()

@@ -22,15 +22,22 @@ A separate Python virtual environment (`.venv`) is used for the project so that 
 
 ## Current Progress
 
-Whisper has been installed and tested locally.
+- **Whisper Transcription**: Installed and operational using the `base` model.
+- **Input File Validation**: Created reusable validation logic to inspect files before processing:
+  - Verifies file existence
+  - Rejects empty files (0 bytes)
+  - Validates file extensions against supported multimedia formats
+  - Prevents Whisper from executing if an invalid or unsupported file is provided
 
-The project can currently take a local test audio recording and generate a text transcription.
+### Supported Formats
+
+- **Audio**: `.wav`, `.mp3`, `.m4a`, `.flac`, `.aac`, `.ogg`
+- **Video**: `.mp4`, `.mov`, `.mkv`
 
 ## Current Limitations
 
 The following features have not been implemented yet:
 
-- file upload validation
-- transcript validation
-- Streamlit interface
-- formal transcription accuracy testing
+- Streamlit web interface
+- Transcript validation and quality checks
+- Formal transcription accuracy testing
